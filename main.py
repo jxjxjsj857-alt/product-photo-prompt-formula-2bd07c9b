@@ -7,6 +7,9 @@ EXAMPLE: Studio e-commerce photo of a matte sage ceramic mug on pale oak, seamle
 
 
 def main() -> None:
+    # Gate: 1-780 characters and under 120 words.
+    assert 1 <= len(ENTRY) <= 780, len(ENTRY)
+    assert len(ENTRY.split()) < 120, len(ENTRY.split())
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
